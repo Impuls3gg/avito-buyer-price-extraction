@@ -1,0 +1,54 @@
+[project]
+name = "avito-buyer-price-extraction"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "catboost==1.2.8",
+    "ipykernel",
+    "jupyterlab",
+    "matplotlib",
+    "nbconvert",
+    "numpy==2.3.5",
+    "pandas==3.0.1",
+    "scipy==1.16.3",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+encoders = [
+    "torch==2.7.1+cu118",
+    "safetensors",
+    "transformers==4.53.3",
+    "tokenizers==0.21.4",
+    "huggingface-hub==0.34.4",
+]
+qwen = [
+    "torch==2.7.1+cu118",
+    "transformers==5.4.0",
+    "tokenizers==0.22.2",
+    "huggingface-hub==1.7.2",
+]
+qlora = [
+    "avito-buyer-price-extraction[qwen]",
+    "accelerate==1.13.0",
+    "bitsandbytes==0.49.2",
+    "peft==0.19.1",
+    "einops==0.8.2",
+    "fla-core==0.4.1",
+    "flash-linear-attention==0.4.1",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+conflicts = [
+    [{ extra = "encoders" }, { extra = "qwen" }],
+    [{ extra = "encoders" }, { extra = "qlora" }],
+]
+
+[tool.uv.sources]
+torch = { index = "cu118" }
+
+[[tool.uv.index]]
+name = "cu118"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true
